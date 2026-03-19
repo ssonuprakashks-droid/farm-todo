@@ -20,7 +20,7 @@ DEBUG = os.environ.get("DEBUG", "").strip().lower() in {"1", "true", "on", "yes"
 async def lifespan(app: FastAPI):
     # Startup:
     client = AsyncIOMotorClient(MONGODB_URI)
-    database = client.get_default_database()
+    database = client.get_database("todo_db")
 
     # Ensure the database is available:
     pong = await database.command("ping")
